@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-zen: "Zen Kaku Gothic New", sans-serif;
+  --font-shippori: "Shippori Mincho", serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-zen);
+  background: #faf8f4;
+  color: #1a1714;
+  overflow-x: hidden;
+}
+
+/* Washi-paper noise overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero animations */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.hero-animate-1 { animation: heroFadeUp 0.8s 0.0s ease both; }
+.hero-animate-2 { animation: heroFadeUp 0.8s 0.1s ease both; }
+.hero-animate-3 { animation: heroFadeUp 0.8s 0.2s ease both; }
+.hero-animate-4 { animation: heroFadeUp 0.8s 0.3s ease both; }
+.hero-animate-5 { animation: heroFadeUp 0.8s 0.4s ease both; }
+.hero-right-anim { animation: heroFadeIn 1.2s 0.2s ease both; }
+
+/* FAQ accordion */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.faq-item.open .faq-answer {
+  max-height: 400px;
+}
+.faq-item.open .faq-toggle {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: white;
+  transform: rotate(45deg);
+}
+
+/* Gallery hover */
+.gallery-item img {
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.4), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* Plan card hover */
+.plan-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+.plan-card.featured {
+  transform: translateY(-8px);
+}
+.plan-card.featured:hover {
+  transform: translateY(-12px);
+}
+
+/* Flow step hover */
+.flow-step:hover .flow-num {
+  background: #c0392b !important;
+  border-color: #c0392b !important;
+  color: white !important;
+}
